@@ -135,6 +135,7 @@
   #tab-work:checked     ~ main #work,
   #tab-blog:checked     ~ main #blog,
   #tab-research:checked ~ main #research,
+  #tab-aistudy:checked  ~ main #aistudy,
   #tab-contact:checked  ~ main #contact {
     display: block;
   }
@@ -144,6 +145,7 @@
   #tab-work:checked     ~ nav label[for="tab-work"],
   #tab-blog:checked     ~ nav label[for="tab-blog"],
   #tab-research:checked ~ nav label[for="tab-research"],
+  #tab-aistudy:checked  ~ nav label[for="tab-aistudy"],
   #tab-contact:checked  ~ nav label[for="tab-contact"] {
     background: var(--ink);
     color: var(--cream);
@@ -1046,6 +1048,53 @@
     .contact-buttons { flex-direction: column; width: 100%; }
     .contact-btn { width: 100%; justify-content: center; }
   }
+
+  /* ============ AI & YOU QUESTIONNAIRE ============ */
+  .q-wrap { max-width: 560px; margin: 0 auto; }
+  .q-card { background: var(--paper); border-radius: 18px; padding: 28px 24px; box-shadow: 0 1px 0 rgba(26,24,21,0.06), 0 12px 32px -18px rgba(26,24,21,0.25); }
+  .q-card h3 { font-family: 'Fraunces', serif; font-weight: 400; font-size: 26px; line-height: 1.2; margin: 0 0 12px; color: var(--ink); }
+  .q-card p, .q-card li { color: var(--ink-soft); line-height: 1.65; font-size: 15px; }
+  .q-card ul { padding-left: 20px; margin: 8px 0 16px; }
+  .q-step { display: none; animation: fadeIn 0.35s ease-out; }
+  .q-step.on { display: block; }
+  .q-progress { height: 6px; background: var(--cream-deep); border-radius: 100px; overflow: hidden; margin: 0 0 8px; }
+  .q-progress span { display: block; height: 100%; width: 0; background: var(--terracotta); border-radius: 100px; transition: width .35s ease; }
+  .q-count { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 18px; }
+  .q-item { border: 0; margin: 0 0 22px; padding: 0 0 20px; border-bottom: 1px dashed rgba(26,24,21,0.14); }
+  .q-item:last-of-type { border-bottom: 0; }
+  .q-item legend, .q-label { font-size: 16px; font-weight: 600; color: var(--ink); line-height: 1.45; margin-bottom: 12px; padding: 0; display: block; }
+  .q-scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .q-scale label { position: relative; }
+  .q-scale input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .q-scale span { display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 14px; border: 1.5px solid rgba(26,24,21,0.18); background: var(--cream); font-weight: 600; color: var(--ink-soft); cursor: pointer; transition: all .2s; }
+  .q-scale input:checked + span { background: var(--terracotta); border-color: var(--terracotta); color: var(--cream); transform: translateY(-2px); }
+  .q-scale input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .q-ends { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-soft); margin-top: 6px; }
+  .q-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .q-chips label { position: relative; }
+  .q-chips input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .q-chips span { display: inline-block; padding: 10px 14px; border-radius: 100px; border: 1.5px solid rgba(26,24,21,0.18); background: var(--cream); font-size: 14px; color: var(--ink-soft); cursor: pointer; transition: all .2s; }
+  .q-chips input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--cream); }
+  .q-chips input:focus-visible + span { outline: 2px solid var(--terracotta); outline-offset: 2px; }
+  .q-text, .q-select { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1.5px solid rgba(26,24,21,0.18); background: var(--cream); font: inherit; font-size: 15px; color: var(--ink); margin-top: 8px; box-sizing: border-box; }
+  .q-note { font-size: 13px; color: var(--ink-soft); margin-top: 6px; }
+  .q-consent { display: flex; gap: 12px; align-items: flex-start; margin: 12px 0; font-size: 15px; color: var(--ink); line-height: 1.5; cursor: pointer; }
+  .q-consent input { width: 22px; height: 22px; margin-top: 1px; accent-color: var(--terracotta); flex: none; }
+  .q-nav { display: flex; gap: 10px; justify-content: space-between; margin-top: 22px; }
+  .q-btn { flex: 1; padding: 15px 20px; border-radius: 100px; border: 0; background: var(--terracotta); color: var(--cream); font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; transition: background .2s, opacity .2s; }
+  .q-btn:hover { background: var(--terracotta-deep); }
+  .q-btn:disabled { opacity: .45; cursor: not-allowed; }
+  .q-btn.ghost { background: transparent; color: var(--ink); border: 1.5px solid rgba(26,24,21,0.2); flex: 0 0 auto; }
+  .q-error { color: var(--terracotta-deep); font-size: 14px; min-height: 20px; margin-top: 10px; }
+  .q-banner { background: var(--cream-deep); border-radius: 12px; padding: 10px 14px; font-size: 13px; color: var(--ink-soft); margin-bottom: 16px; }
+  .q-result { text-align: center; }
+  .q-result .big { font-family: 'Fraunces', serif; font-size: 34px; color: var(--terracotta); margin: 8px 0 6px; }
+  .q-doodle { display: block; margin: 0 auto 10px; }
+  @media (max-width: 768px) {
+    .q-card { padding: 22px 16px; border-radius: 16px; }
+    .q-card h3 { font-size: 23px; }
+    .q-scale span { height: 46px; }
+  }
 </style>
 </head>
 <body>
@@ -1055,6 +1104,7 @@
 <input type="radio" name="tabs" id="tab-work" class="tab-radio">
 <input type="radio" name="tabs" id="tab-blog" class="tab-radio">
 <input type="radio" name="tabs" id="tab-research" class="tab-radio">
+<input type="radio" name="tabs" id="tab-aistudy" class="tab-radio">
 <input type="radio" name="tabs" id="tab-contact" class="tab-radio">
 
 <div class="grain"></div>
@@ -1071,6 +1121,7 @@
       <label for="tab-work" class="tab-btn">Case Studies</label>
       <label for="tab-blog" class="tab-btn">Personal Blog</label>
       <label for="tab-research" class="tab-btn">Research</label>
+      <label for="tab-aistudy" class="tab-btn">AI &amp; You</label>
       <label for="tab-contact" class="tab-btn">Contact</label>
     </div>
   </div>
@@ -1666,6 +1717,29 @@
   </div>
 </section>
 
+<!-- ============ AI & YOU TAB (questionnaire) ============ -->
+<section id="aistudy" class="tab-panel">
+  <div class="container">
+    <div class="q-wrap">
+      <div class="eyebrow">A little study</div>
+      <h2>You, me and <span class="italic">the bots.</span></h2>
+      <div class="q-card">
+        <div class="q-progress" aria-hidden="true"><span id="q-bar"></span></div>
+        <div class="q-count" id="q-count"></div>
+        <form id="q-form" novalidate>
+          <div id="q-steps"></div>
+          <div class="q-error" id="q-error" role="alert" aria-live="polite"></div>
+          <div class="q-nav" id="q-nav">
+            <button type="button" class="q-btn ghost" id="q-back">Back</button>
+            <button type="button" class="q-btn" id="q-next">Next</button>
+          </div>
+        </form>
+        <noscript><p>This little questionnaire needs JavaScript turned on.</p></noscript>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ CONTACT TAB ============ -->
 <section id="contact" class="tab-panel">
   <div class="container contact-panel">
@@ -1708,5 +1782,215 @@
   <div class="container">Teija Hebshibah Kohir &copy; 2026 &middot; Designed with care.</div>
 </footer>
 
+<script>
+/* ===== AI & You questionnaire =====
+   Draft instrument v0.1 (written from the literature, not the original IRB survey).
+   SURVEY_ENDPOINT: leave empty until a storage backend is chosen. While empty,
+   the page runs as a practice run and tells people nothing is saved. */
+(function () {
+  var SURVEY_ENDPOINT = '';
+  var VERSION = 'draft-0.1';
+
+  // Hash link support: kohir.me/#ai-study opens this tab.
+  function openFromHash() {
+    if (location.hash === '#ai-study') { var r = document.getElementById('tab-aistudy'); if (r) r.checked = true; }
+  }
+  openFromHash(); window.addEventListener('hashchange', openFromHash);
+
+  var form = document.getElementById('q-form');
+  if (!form) return;
+
+  // 15 items, 5 per page. key: dimension. r: reverse-scored.
+  var ITEMS = [
+    { id: 'q1',  d: 'comfort',  t: 'When I feel stressed or low, an AI chatbot is one of the first places I turn.' },
+    { id: 'q2',  d: 'comfort',  t: 'Talking with an AI helps me calm down when my feelings get big.' },
+    { id: 'q3',  d: 'comfort',  t: 'My mood is better after I chat with an AI.' },
+    { id: 'q4',  d: 'bond',     t: 'I feel like an AI understands me.' },
+    { id: 'q5',  d: 'bond',     t: 'I think of an AI chatbot as something like a friend or companion.' },
+    { id: 'q6',  d: 'bond',     t: 'If my favourite AI disappeared, I would miss it the way I would miss a person.' },
+    { id: 'q7',  d: 'instead',  t: 'It is easier to share my feelings with an AI than with the people in my life.' },
+    { id: 'q8',  d: 'instead',  t: 'Sometimes I talk to an AI instead of reaching out to a friend or family member.' },
+    { id: 'q9',  d: 'instead',  t: 'When something really bothers me, I would rather talk to a person than an AI.', r: true },
+    { id: 'q10', d: 'control',  t: 'I often spend more time chatting with AI than I meant to.' },
+    { id: 'q11', d: 'control',  t: 'Even when I am not using it, I catch myself thinking about what I will tell an AI next.' },
+    { id: 'q12', d: 'control',  t: 'I could easily go a week without using AI for anything personal.', r: true },
+    { id: 'q13', d: 'impact',   t: 'I feel uneasy or restless when I cannot get to an AI chatbot.' },
+    { id: 'q14', d: 'impact',   t: 'Using AI for comfort has taken time away from sleep, work or people I care about.' },
+    { id: 'q15', d: 'impact',   t: 'I worry that I lean on AI too much for how I feel.' }
+  ];
+
+  var TOOLS = ['ChatGPT', 'Gemini', 'Claude', 'Microsoft Copilot', 'Meta AI', 'Grok', 'DeepSeek', 'Perplexity', 'Character.AI', 'Replika', 'Snapchat My AI'];
+  var PURPOSES = ['Work or study', 'Everyday questions', 'Advice on decisions', 'Venting or emotional support', 'Company or just chatting', 'Relationship advice', 'Health questions', 'Creative projects'];
+  var FREQ = ['Never', 'Less than once a month', 'A few times a month', 'A few times a week', 'Every day', 'Many times a day'];
+  var AGES = ['18–24', '25–34', '35–44', '45–54', '55–64', '65 or older', 'Prefer not to say'];
+  var SECTORS = ['Technology', 'Arts and creative', 'Healthcare and medical', 'Education', 'Business and finance', 'Student', 'Not working right now', 'Other'];
+  var LONELY = ['Never', 'Rarely', 'Sometimes', 'Often', 'Always', 'Prefer not to say'];
+  var REGION_CODES = 'AF AL DZ AR AM AU AT AZ BD BE BR BG CA CL CN CO HR CZ DK EG EE ET FI FR GE DE GH GR HK HU IS IN ID IR IQ IE IL IT JM JP JO KZ KE KR KW LV LB LT MY MX MA NP NL NZ NG NO PK PS PE PH PL PT QA RO RU SA RS SG SK SI ZA ES LK SE CH SY TW TZ TH TT TR UG UA AE GB US UY UZ VE VN YE ZW'.split(' ');
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function chips(name, list, type) {
+    return '<div class="q-chips">' + list.map(function (v, i) {
+      return '<label><input type="' + type + '" name="' + name + '" value="' + esc(v) + '" id="' + name + '_' + i + '"><span>' + esc(v) + '</span></label>';
+    }).join('') + '</div>';
+  }
+  function likert(it, n) {
+    var h = '<fieldset class="q-item" data-req="' + it.id + '"><legend>' + n + '. ' + esc(it.t) + '</legend><div class="q-scale">';
+    for (var v = 1; v <= 5; v++) h += '<label><input type="radio" name="' + it.id + '" value="' + v + '" aria-label="' + v + ' of 5"><span>' + v + '</span></label>';
+    return h + '</div><div class="q-ends"><span>Strongly disagree</span><span>Strongly agree</span></div></fieldset>';
+  }
+  var regionNames = (function () {
+    try { var dn = new Intl.DisplayNames(['en'], { type: 'region' }); return REGION_CODES.map(function (c) { return dn.of(c); }).sort(); }
+    catch (e) { return []; }
+  })();
+
+  var practice = !SURVEY_ENDPOINT;
+  var banner = practice ? '<div class="q-banner">Practice run: this version is still being set up, so nothing you answer here is sent or saved.</div>' : '';
+
+  var steps = [];
+  // 0. Consent
+  steps.push('<div class="q-step" data-step="consent">' + banner +
+    '<h3>Let’s play a little game.</h3>' +
+    '<p>I’m curious how people lean on AI for feelings, not just for work. Think of this as a 3 minute game that also helps me see patterns over time.</p>' +
+    '<ul><li>It’s anonymous. I don’t ask for your name, email or anything that identifies you.</li>' +
+    '<li>Only your answers and the date are saved. Nothing else.</li>' +
+    '<li>You can skip the background questions or close the page at any time. Nothing is sent until you press Finish.</li>' +
+    '<li>There are no right answers. Please answer as truthfully as you can.</li>' +
+    '<li>This is a personal project, not a medical or psychological test.</li></ul>' +
+    '<label class="q-consent"><input type="checkbox" id="q-adult"> I am 18 or older.</label>' +
+    '<label class="q-consent"><input type="checkbox" id="q-agree"> I’m happy for my anonymous answers to be saved and used to look at patterns.</label>' +
+    '<p class="q-note">Questions? <a href="mailto:teijahebshibah@gmail.com?subject=AI%20%26%20You%20questionnaire">Write to me</a>.</p></div>');
+  // 1. Warm-up: your AI
+  steps.push('<div class="q-step" data-step="warmup">' +
+    '<div class="q-item" data-req="freq"><span class="q-label">How often do you use AI chatbots, for anything at all?</span>' + chips('freq', FREQ, 'radio') + '</div>' +
+    '<div class="q-item"><span class="q-label">Which ones do you use? Pick all that apply.</span>' + chips('tools', TOOLS.concat(['Other']), 'checkbox') +
+    '<input class="q-text" type="text" name="tools_other" maxlength="80" placeholder="Other tools (optional)" aria-label="Other AI tools"></div>' +
+    '<div class="q-item"><span class="q-label">What do you use them for? Pick all that apply.</span>' + chips('purposes', PURPOSES, 'checkbox') + '</div></div>');
+  // 2-4. Items, 5 per page
+  for (var p = 0; p < 3; p++) {
+    var h = '<div class="q-step" data-step="items"><p class="q-note" style="margin-top:0">How much do you agree? 1 means strongly disagree, 5 means strongly agree.</p>';
+    for (var k = p * 5; k < p * 5 + 5; k++) h += likert(ITEMS[k], k + 1);
+    steps.push(h + '</div>');
+  }
+  // 5. About you
+  steps.push('<div class="q-step" data-step="about"><p class="q-note" style="margin-top:0">Last bit. All of these are optional.</p>' +
+    '<div class="q-item"><span class="q-label">Your age</span>' + chips('age', AGES, 'radio') + '</div>' +
+    '<div class="q-item"><span class="q-label">Which area do you work or study in?</span>' + chips('sector', SECTORS, 'radio') +
+    '<input class="q-text" type="text" name="sector_other" maxlength="60" placeholder="If other, which area? (optional)" aria-label="Other sector"></div>' +
+    '<div class="q-item"><label class="q-label" for="q-culture">Which country or culture do you feel closest to?</label>' +
+    '<input class="q-text" id="q-culture" type="text" name="culture" maxlength="60" list="q-regions" placeholder="Start typing, or leave blank">' +
+    '<datalist id="q-regions">' + regionNames.map(function (n) { return '<option value="' + esc(n) + '">'; }).join('') + '</datalist></div>' +
+    '<div class="q-item"><span class="q-label">How often do you feel lonely?</span>' + chips('lonely', LONELY, 'radio') + '</div>' +
+    '<div class="q-item"><span class="q-label">Honesty check: how truthfully did you answer?</span>' + chips('honesty', ['Not really', 'Somewhat', 'Mostly', 'Completely'], 'radio') + '</div>' +
+    '<p class="q-note">Please don’t type names or anything personal in the text boxes.</p></div>');
+  // 6. Done
+  steps.push('<div class="q-step q-result" data-step="done">' +
+    '<svg class="q-doodle" width="90" height="70" viewBox="0 0 90 70" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 50c-8-2-12-10-8-18 3-6 10-8 16-5 2-9 12-14 21-10 7 3 10 10 9 16 8 0 13 6 12 13-1 6-6 9-12 9H24c-1 0-3-2-4-5z"/><circle cx="36" cy="40" r="1.6" fill="var(--ink)"/><circle cx="52" cy="40" r="1.6" fill="var(--ink)"/><path d="M39 47c3 3 7 3 10 0"/><path d="M70 14l4-4M76 22h5M64 8l1-5" stroke="var(--terracotta)"/></svg>' +
+    '<h3>Thank you, truly.</h3><div class="big" id="q-band"></div><p id="q-band-text"></p>' +
+    '<p class="q-note">Just for fun. This is not a diagnosis.</p>' +
+    '<p class="q-note" id="q-saved"></p>' +
+    '<p class="q-note">If things feel heavy right now, please talk to someone you trust or a local support line. You deserve real people in your corner too.</p></div>');
+
+  document.getElementById('q-steps').innerHTML = steps.join('');
+  var stepEls = form.querySelectorAll('.q-step');
+  var cur = 0, bar = document.getElementById('q-bar'), count = document.getElementById('q-count');
+  var back = document.getElementById('q-back'), next = document.getElementById('q-next'), err = document.getElementById('q-error');
+  var LAST_INPUT = stepEls.length - 2; // "about you" page
+
+  function val(name) { var el = form.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : ''; }
+  function vals(name) { return Array.prototype.map.call(form.querySelectorAll('input[name="' + name + '"]:checked'), function (e) { return e.value; }); }
+  function text(name) { var el = form.querySelector('[name="' + name + '"]'); return el ? el.value.trim().slice(0, 80) : ''; }
+  function neverUses() { return val('freq') === 'Never'; }
+
+  function show(i) {
+    cur = i;
+    for (var s = 0; s < stepEls.length; s++) stepEls[s].classList.toggle('on', s === i);
+    var done = i === stepEls.length - 1;
+    bar.style.width = Math.round(i / (stepEls.length - 1) * 100) + '%';
+    count.textContent = done ? 'All done' : (i === 0 ? 'Before we start' : 'Page ' + i + ' of ' + LAST_INPUT);
+    back.style.display = (i === 0 || done) ? 'none' : '';
+    next.style.display = done ? 'none' : '';
+    next.textContent = i === 0 ? 'Start' : (i === LAST_INPUT ? 'Finish' : 'Next');
+    err.textContent = '';
+    if (i > 0) {
+      var nav = document.querySelector('nav'), card = form.parentNode;
+      var off = nav && getComputedStyle(nav).position !== 'static' ? nav.offsetHeight : 0;
+      window.scrollTo({ top: card.getBoundingClientRect().top + window.pageYOffset - off - 12, behavior: 'smooth' });
+    }
+  }
+
+  function check(i) {
+    var st = stepEls[i];
+    if (i === 0) {
+      if (!document.getElementById('q-adult').checked) return 'This one is for people 18 or older.';
+      if (!document.getElementById('q-agree').checked) return 'Please tick the consent box to play. No pressure if you’d rather not.';
+      return '';
+    }
+    var missing = Array.prototype.filter.call(st.querySelectorAll('[data-req]'), function (f) { return !val(f.getAttribute('data-req')); });
+    return missing.length ? 'Please answer every question on this page (' + missing.length + ' left).' : '';
+  }
+
+  function score() {
+    var dims = {}, total = 0, n = 0;
+    ITEMS.forEach(function (it) {
+      var v = parseInt(val(it.id), 10); if (!v) return;
+      var s = it.r ? 6 - v : v;
+      (dims[it.d] = dims[it.d] || []).push(s); total += s; n++;
+    });
+    var out = { total_mean: n ? +(total / n).toFixed(2) : null };
+    Object.keys(dims).forEach(function (d) { var a = dims[d]; out[d + '_mean'] = +(a.reduce(function (x, y) { return x + y; }, 0) / a.length).toFixed(2); });
+    return out;
+  }
+
+  function payload() {
+    var d = new Date(), answers = {};
+    ITEMS.forEach(function (it) { answers[it.id] = neverUses() ? null : parseInt(val(it.id), 10) || null; });
+    return {
+      version: VERSION,
+      date: d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'),
+      consent: true, freq: val('freq'), tools: vals('tools'), tools_other: text('tools_other'), purposes: vals('purposes'),
+      answers: answers, age: val('age'), sector: val('sector'), sector_other: text('sector_other'),
+      culture: text('culture'), lonely: val('lonely'), honesty: val('honesty')
+    };
+  }
+
+  function finish() {
+    var data = payload(), sc = score();
+    var band = document.getElementById('q-band'), bt = document.getElementById('q-band-text');
+    if (neverUses() || sc.total_mean === null) {
+      band.textContent = 'Team human';
+      bt.textContent = 'You skipped the AI questions because you don’t use chatbots. That is a useful answer too.';
+    } else if (sc.total_mean < 2.3) {
+      band.textContent = 'Light touch';
+      bt.textContent = 'AI is a tool for you, not much of a shoulder to lean on.';
+    } else if (sc.total_mean < 3.4) {
+      band.textContent = 'Balanced middle';
+      bt.textContent = 'AI helps you sometimes with how you feel, alongside the people in your life.';
+    } else {
+      band.textContent = 'Leaning in';
+      bt.textContent = 'AI plays a real part in how you handle your feelings. Worth noticing, not judging.';
+    }
+    var saved = document.getElementById('q-saved');
+    if (practice) { saved.textContent = 'Practice run: your answers were not sent anywhere.'; return; }
+    saved.textContent = 'Saving your answers…';
+    fetch(SURVEY_ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) })
+      .then(function () { saved.textContent = 'Your anonymous answers were sent. Thank you for helping.'; })
+      .catch(function () { saved.textContent = 'Something went wrong and your answers may not have been saved. Sorry about that.'; });
+  }
+
+  next.addEventListener('click', function () {
+    var e = check(cur); if (e) { err.textContent = e; return; }
+    var to = cur + 1;
+    if (cur === 1 && neverUses()) to = LAST_INPUT; // skip AI items for non-users
+    if (cur === LAST_INPUT) { show(stepEls.length - 1); finish(); return; }
+    show(to);
+  });
+  back.addEventListener('click', function () {
+    var to = cur - 1;
+    if (cur === LAST_INPUT && neverUses()) to = 1;
+    show(Math.max(0, to));
+  });
+  show(0);
+})();
+</script>
 </body>
 </html>
